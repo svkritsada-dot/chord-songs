@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>เวทีร้องเพลงครูพีท</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="../icon-512.png">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;color-scheme:dark;background:#062a33;color:#fff;font:18px/1.5 Mitr,sans-serif;overflow-x:clip}
+*{box-sizing:border-box;min-width:0}
+main{max-width:960px;margin:auto;padding:18px 16px 40px}
+h1{font:500 32px/1.15 Mitr,sans-serif;margin:0 0 14px}h2{font:500 24px/1.25 Mitr,sans-serif;margin:0 0 2px}p{margin:0}
+#songs{display:grid;gap:10px;margin-bottom:16px}
+button{font:500 18px/1.3 Mitr,sans-serif;color:#fff;background:#124f5d;border:0;border-radius:12px;min-height:52px;padding:10px 16px;cursor:pointer}
+button[aria-pressed=true]{background:#ffd9a0;color:#062a33}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.song{display:flex;gap:14px;align-items:center;text-align:left;padding:10px}.song img{width:120px;border-radius:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
+.two button{min-height:84px;font-size:22px;background:#c92a67}.two button[aria-pressed=true]{background:#ffd9a0}.two small{display:block;font:400 15px/1.35 Mitr,sans-serif}
+#box{position:relative;background:#031a21;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
+video{display:block;width:100%;height:100%}
+#load{position:absolute;inset:0;display:grid;place-content:center;gap:10px;text-align:center;background:#031a21cc;padding:16px}
+progress{width:min(300px,60vw);height:14px;accent-color:#ff8db6}[hidden]{display:none!important}
+#sing{width:100%;min-height:76px;font-size:24px;background:#ffe14d;color:#062a33;margin-bottom:14px}
+#ask,#res{background:#0d3f4b;border-radius:12px;padding:18px;margin-bottom:14px}#ask .two{margin-bottom:0}
+#hud{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;margin:10px 0 6px;font-size:20px}#hud b{font-size:30px;font-weight:500;color:#ffe14d}#cheer{font-size:26px;text-align:center;min-height:40px}#combo{text-align:right}
+#lane{display:block;width:100%;height:150px;border-radius:12px;background:#031a21}
+#stop{width:100%;background:#c92a67;margin:10px 0 14px}
+#res{text-align:center;position:relative;overflow:hidden}#big{font-size:96px;line-height:1.05;color:#ffe14d}#stars{font-size:46px;line-height:1.1;letter-spacing:6px;color:#ffe14d}#stars i{font-style:normal;color:#2d6270}
+.bar{display:grid;grid-template-columns:6.5em 1fr 3em;gap:10px;align-items:center;text-align:left;font-size:16px;margin:6px 0}.bar span{height:14px;border-radius:7px;background:#062a33;overflow:hidden}.bar span i{display:block;height:100%;background:#ff8db6}
+audio{width:100%;margin:8px 0}#takes{display:grid;gap:10px}.take{background:#0d3f4b;border-radius:12px;padding:12px}.take .row{margin:0}
+body.on #vers,body.on #songs,body.on #game~*{display:none}
+#out{background:#fff;color:#062a33;border-radius:12px;padding:16px;margin-bottom:16px}#go{display:flex;align-items:center;justify-content:center;min-height:72px;margin:12px 0 8px;border-radius:12px;background:#c92a67;color:#fff;font-size:24px;text-decoration:none}#copy{width:100%}#how{font-size:16px;margin-top:8px}body.on #out{display:none}
+#join{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}#who{flex:1 1 180px;max-width:320px;min-height:52px;padding:0 14px;font:400 20px Mitr,sans-serif;color:#062a33;background:#fff;border:0;border-radius:12px}#join button{background:#ffe14d;color:#062a33}
+#place{font-size:22px;color:#ffe14d}
+#board{list-style:none;padding:0;margin:8px 0 10px;display:grid;gap:8px}
+#board li{background:#0d3f4b;border-radius:12px;overflow:hidden}#board .r{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;min-height:60px;background:none;border-radius:0;text-align:left;padding:8px 14px}
+#board svg{display:block;width:46px;height:40px}#board .no{font-size:26px;text-align:center}#board .nm{font-size:21px;overflow-wrap:anywhere}#board .sc{font-size:30px}
+#board .p1{background:linear-gradient(100deg,#ffd84a,#fff0a6 45%,#f5b921)}#board .p1 .r{color:#3b2600;min-height:84px}#board .p1 svg{width:58px;height:50px;animation:bob 1.8s ease-in-out infinite}#board .p1 .r{grid-template-columns:62px minmax(0,1fr) auto}#board .p1 .nm{font-size:27px}#board .p1 .sc{font-size:42px}
+#board .p2{background:#c9d6dc}#board .p3{background:#d99a62}#board .p2 .r,#board .p3 .r{color:#1b2529}#board .new{outline:4px solid #ff8db6;outline-offset:-4px}
+#board .h{padding:4px 14px 12px;font-size:16px}#board .p1 .h,#board .p2 .h,#board .p3 .h{color:#1b2529}#board .h button{margin-top:8px;min-height:44px;font-size:16px}
+@keyframes bob{50%{transform:translateY(-4px) rotate(-5deg)}}@media(prefers-reduced-motion:reduce){#board svg{animation:none!important}}
+#fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 18px}
+</style></head><body><main>
+<h1>เวทีร้องเพลงครูพีท</h1>
+<div id="out" hidden><h2>เปิดในเบราว์เซอร์เพื่อใช้ไมโครโฟน</h2><p>ถ้าเปิดจากไลน์จะร้องเก็บคะแนนไม่ได้ กดปุ่มนี้เพื่อไปที่ Chrome หรือ Safari</p><a id="go" target="_blank" rel="noopener" href="https://svkritsada-dot.github.io/chord-songs/sing/?openExternalBrowser=1">ไปที่ Chrome / Safari</a><button id="copy">คัดลอกลิงก์</button><p id="how" role="status"></p></div>
+<div id="songs"></div>
+<h2 id="name"></h2><p id="artist"></p>
+<div class="two" id="vers"></div>
+<button id="sing">ขึ้นเวที ร้องเก็บคะแนน</button>
+<div id="ask" hidden><h2>ใส่หูฟังหรือยัง</h2><p>ใส่หูฟังแล้วคะแนนจะแม่นกว่า และเสียงที่อัดจะเพราะกว่า ถ้าเว็บถามเรื่องไมโครโฟน ให้กดอนุญาต ถ้าหน้าเว็บโหลดใหม่ ให้กดขึ้นเวทีอีกครั้ง</p><div class="two"><button id="hp">ใส่หูฟังแล้ว</button><button id="nohp">ไม่มีหูฟัง</button></div></div>
+<p id="warn" role="status" hidden></p>
+<div id="res" hidden><canvas id="fx"></canvas><p id="word"></p><div id="big">0</div><div id="stars"></div><p id="best"></p><form id="join"><input id="who" maxlength="24" autocomplete="off" list="names" aria-label="ชื่อเล่น" placeholder="พิมพ์ชื่อเล่น"><datalist id="names"></datalist><button>ขึ้นกระดานอันดับ</button></form><p id="place" role="status"></p><div id="bars"></div><audio id="mine" controls hidden></audio><div class="row" style="justify-content:center"><button id="again">ร้องอีกครั้ง</button><button id="close">ปิด</button></div></div>
+<div id="box"><video id="v" controls playsinline preload="none"></video><div id="load"><p id="lt" role="status">กดเลือกด้านบนเพื่อเริ่ม</p><progress id="pb" max="1" value="0" hidden></progress></div></div>
+<div id="game" hidden><div id="hud"><span>คะแนน <b id="pts">0</b></span><span id="cheer"></span><span id="combo"></span></div><canvas id="lane"></canvas><button id="stop">จบและดูคะแนน</button></div>
+<h2 style="margin-top:18px">ฝึกทีละท่อน</h2><div class="row" id="parts"></div>
+<div class="row"><button id="back">ย้อน 5 วินาที</button><button id="loop" aria-pressed="false">ร้องท่อนนี้ซ้ำ</button><button id="slow" aria-pressed="false">เล่นช้าลง</button></div>
+<h2>อันดับนักร้อง</h2><p id="nob">ยังไม่มีใครขึ้นกระดาน ร้องเก็บคะแนนแล้วใส่ชื่อเป็นคนแรกเลย</p><ol id="board"></ol><p id="tip" hidden>กดที่ชื่อเพื่อดูประวัติคะแนน อันดับนี้นับเฉพาะคนที่ร้องในเครื่องนี้</p>
+<h2 style="margin-top:24px">เสียงของฉัน</h2><p id="none">ยังไม่มีเสียงที่อัดไว้ ร้องเก็บคะแนนแล้วเสียงจะมาอยู่ตรงนี้ เก็บในเครื่องนี้เท่านั้น ไม่ส่งไปที่อื่น</p><div id="takes"></div>
+</main>
+<script>
+{
+/* เพิ่มเพลงใหม่: ใส่ไฟล์ mp4 และรูป แล้วเพิ่มหนึ่งรายการในนี้ */
+const SONGS=[{id:'stay',name:'Mayonaka no Door / Stay With Me',artist:'Miki Matsubara',img:'stay.jpg',mel:'stay-melody.json',
+  vers:[['ฟังและร้องตาม','มีเสียงนักร้อง','stay-vocal.mp4'],['ร้องเอง','มีแต่ดนตรี','stay-solo.mp4']],
+  parts:[['เริ่มเพลง',0],['ท่อนที่ 1',22],['ก่อนฮุก 1',40],['ฮุก 1',60.3],['ท่อนที่ 2',105.5],['ก่อนฮุก 2',123.3],['ฮุก 2',143.5],['ดนตรี',180],['ฮุกท้าย',201]]}];
+const $=i=>document.getElementById(i),v=$('v'),got={};let s=SONGS[0],cur=-1,part=0,loop=false,run=0;
+const B=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b};
+const press=(box,i)=>[...box.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+function song(x){
+  s=x;cur=-1;run++;v.pause();v.removeAttribute('src');v.load();$('name').textContent=x.name;$('artist').textContent=x.artist;
+  $('load').hidden=false;$('pb').hidden=true;$('lt').textContent='กดเลือกด้านบนเพื่อเริ่ม';
+  $('vers').replaceChildren(...x.vers.map(([t,d],i)=>{const b=B(t,()=>pick(i));const m=document.createElement('small');m.textContent=d;b.append(m);return b}));press($('vers'),-1);
+  $('parts').replaceChildren(...x.parts.map(([t],i)=>B(t,()=>go(i))));press($('parts'),0);part=0;
+  press($('songs'),SONGS.indexOf(x));
+}
+async function file(f){
+  if(got[f])return got[f];
+  const r=await fetch(f);if(!r.ok)throw Error(r.status);
+  const n=+r.headers.get('content-length')||12e6,rd=r.body.getReader(),a=[];let k=0;
+  for(;;){const {done,value}=await rd.read();if(done)break;a.push(value);k+=value.length;const p=Math.min(.99,k/n);$('pb').value=p;$('lt').textContent='กำลังเปิดเพลง '+Math.round(p*100)+'%'}
+  return got[f]=URL.createObjectURL(new Blob(a,{type:'video/mp4'}));
+}
+async function pick(i){
+  if(G&&i!==1)finish(true);
+  if(i===cur&&v.src){v.play().catch(()=>{});return}
+  const me=++run,t=v.currentTime||0;v.pause();cur=i;press($('vers'),i);$('load').hidden=false;$('pb').hidden=false;$('pb').value=0;$('lt').textContent='กำลังเปิดเพลง';
+  try{const u=await file(s.vers[i][2]);if(me!==run)return;
+    v.src=u;v.onloadedmetadata=()=>{v.currentTime=t;rate()};$('load').hidden=true;v.play().catch(()=>{});
+  }catch(e){if(me!==run)return;cur=-1;press($('vers'),-1);$('pb').hidden=true;$('lt').textContent='เปิดเพลงไม่ได้ ตรวจอินเทอร์เน็ตแล้วกดเลือกใหม่'}
+}
+const end=i=>s.parts[i+1]?.[1]??v.duration;
+async function go(i){part=i;press($('parts'),i);if(cur<0)await pick(0);if(!v.src)return;
+  const f=()=>{v.currentTime=s.parts[i][1];v.play().catch(()=>{})};v.readyState?f():v.addEventListener('loadedmetadata',f,{once:true})}
+const rate=()=>{v.playbackRate=G?1:$('slow').getAttribute('aria-pressed')==='true'?.75:1};
+const flip=b=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);return on};
+v.ontimeupdate=()=>{if(v.seeking)return;const t=v.currentTime;
+  if(loop&&!v.paused&&t>=end(part)-.15){v.currentTime=s.parts[part][1];return}
+  let i=0;s.parts.forEach((p,k)=>{if(p[1]<=t+.05)i=k});if(i!==part){part=i;press($('parts'),i)}};
+v.onended=()=>{if(loop){v.currentTime=s.parts[part][1];v.play().catch(()=>{})}};
+$('back').onclick=()=>{v.currentTime=Math.max(0,v.currentTime-5)};
+$('loop').onclick=e=>{loop=flip(e.currentTarget)};$('slow').onclick=e=>{flip(e.currentTarget);rate()};
+$('songs').replaceChildren(...SONGS.map(x=>{const b=B('',()=>{if(x!==s)song(x)});b.className='song';const m=document.createElement('img');m.src=x.img;m.alt='';const t=document.createElement('span');t.textContent=x.name;b.append(m,t);return b}));
+$('songs').hidden=SONGS.length<2;
+/* ---------- เวทีเก็บคะแนน ---------- */
+let G=null,ac=null,src=null;
+/* เปิดจากแอปไลน์: ชวนย้ายไปเบราว์เซอร์ตั้งแต่แรก */
+const inLine=/\bLine\//i.test(navigator.userAgent),LINK=$('go').href;
+$('out').hidden=!inLine;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(LINK.split('?')[0]);$('how').textContent='คัดลอกแล้ว เปิด Chrome แล้ววางในช่องที่อยู่ด้านบน'}catch{$('how').textContent='คัดลอกไม่ได้ กดจุดสามจุดมุมขวาล่างของไลน์ แล้วเลือกเปิดในเบราว์เซอร์'}};
+const warn=t=>{$('warn').textContent=t;$('warn').hidden=!t};
+const lane=$('lane'),lg=lane.getContext('2d'),buf=new Float32Array(2048);
+const store=(k,x)=>{try{if(x===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(x))}catch{return null}};
+/* หาโน้ตที่ร้อง ด้วย normalized autocorrelation */
+function pitch(an,sr){
+  an.getFloatTimeDomainData(buf);let e=0;for(const x of buf)e+=x*x;const lv=Math.sqrt(e/buf.length);if(lv<G.gate)return null;
+  const a=Math.floor(sr/1000),b=Math.min(900,Math.floor(sr/90)),N=buf.length-b,c=new Float32Array(b+1);let top=0;
+  for(let l=a-1;l<=b;l++){let s=0,m=0;for(let i=0;i<N;i+=2){const x=buf[i],y=buf[i+l];s+=x*y;m+=x*x+y*y}c[l]=2*s/(m||1);if(l>=a&&c[l]>top)top=c[l]}
+  if(top<.75)return null;
+  for(let l=a;l<b;l++)if(c[l]>top*.92&&c[l]>=c[l-1]&&c[l]>=c[l+1]){const d=c[l-1]-2*c[l]+c[l+1],q=l+(d?(c[l-1]-c[l+1])/(2*d):0);return 69+12*Math.log2(sr/q/440)}
+  return null;
+}
+const near=(f,ref)=>((f-ref+6)%12+12)%12-6;
+async function stage(head){
+  $('ask').hidden=true;warn('');
+  if(inLine&&!navigator.mediaDevices?.getUserMedia){$('out').scrollIntoView({block:'start',behavior:'smooth'});return}
+  if(!navigator.mediaDevices?.getUserMedia){warn('แอปนี้ใช้ไมโครโฟนไม่ได้ ให้เปิดลิงก์นี้ใน Chrome หรือ Safari');return}
+  let mic;
+  try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+    mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:!head,noiseSuppression:false,autoGainControl:false}})}
+  catch(e){if(inLine){$('out').hidden=false;$('out').scrollIntoView({block:'start',behavior:'smooth'});return}$('out').hidden=e?.name==='NotFoundError';warn(e?.name==='NotFoundError'?'ไม่พบไมโครโฟนในเครื่องนี้':'ยังใช้ไมโครโฟนไม่ได้ กดอนุญาตไมโครโฟนแล้วลองอีกครั้ง ถ้าเปิดจากแอป LINE ให้เปิดลิงก์ใน Chrome หรือ Safari แทน');return}
+  try{
+    const mel=s.data??=await (await fetch(s.mel)).json();
+    await ac.resume();
+    if(!src){src=ac.createMediaElementSource(v);src.connect(ac.destination)}
+    const m=ac.createMediaStreamSource(mic),an=ac.createAnalyser();an.fftSize=2048;m.connect(an);
+    const out=ac.createMediaStreamDestination(),band=ac.createGain(),lag=ac.createDelay(1);lag.delayTime.value=.12;band.gain.value=head?.55:0;m.connect(out);src.connect(band).connect(lag).connect(out);
+    let rec=null;const parts=[];if(window.MediaRecorder){const ty=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));rec=new MediaRecorder(out.stream,ty?{mimeType:ty,audioBitsPerSecond:96000}:{});rec.ondataavailable=e=>e.data.size&&parts.push(e.data)}
+    G={mel,mic,m,an,band,lag,rec,parts,gate:head?.008:.015,ph:mel.lines.map(()=>({hit:0,all:0,done:false,sc:0})),trail:[],combo:0,max:0,last:-1,t:0};
+  }catch(e){mic.getTracks().forEach(t=>t.stop());warn('เปิดเวทีไม่ได้ ลองกดอีกครั้ง');console.error(e);return}
+  const g=G;v.pause();
+  /* ตอนเก็บคะแนน: ซ่อนปุ่มฝึก ย้อน ซ้ำ ช้า และแถบเลื่อนเวลา */
+  loop=false;for(const b of['loop','slow'])$(b).setAttribute('aria-pressed',false);document.body.classList.add('on');v.controls=false;$('mine').pause();document.querySelectorAll('#takes audio').forEach(a=>a.pause());$('res').hidden=true;$('sing').hidden=true;$('game').hidden=false;$('pts').textContent=0;$('combo').textContent='';$('cheer').textContent='เตรียมตัว';
+  await pick(1);if(G!==g)return;
+  if(!v.src){finish(true);return}
+  const z=()=>{v.currentTime=0;rate();v.play().catch(()=>{$('cheer').textContent='แตะที่วิดีโอเพื่อเริ่ม'})};v.readyState?z():v.addEventListener('loadedmetadata',z,{once:true});
+  $('box').scrollIntoView({block:'start',behavior:'smooth'});
+  requestAnimationFrame(tick);
+}
+v.addEventListener('playing',()=>{const r=G?.rec;if(r)r.state==='inactive'?r.start(1000):r.state==='paused'&&r.resume()});
+v.addEventListener('pause',()=>{if(G?.rec?.state==='recording')G.rec.pause()});
+v.addEventListener('ended',()=>{if(G)finish()});
+v.addEventListener('click',()=>{if(G&&v.paused)v.play().catch(()=>{})});
+v.addEventListener('pause',()=>{if(G&&!v.ended)cheer('แตะที่วิดีโอเพื่อร้องต่อ')});
+const total=()=>{const d=G.ph.filter(p=>p.done);return d.length?Math.round(d.reduce((a,p)=>a+p.sc,0)/d.length):0};
+function cheer(t){$('cheer').textContent=t}
+function judge(i){
+  const p=G.ph[i];if(!p.all)return;p.done=true;
+  /* ร้องตรงครึ่งหนึ่งของวรรคขึ้นไปก็ได้คะแนนดี เพื่อให้เด็กมีกำลังใจ */
+  p.sc=Math.round(100*Math.min(1,Math.pow(p.hit/p.all/.85,.7)));
+  if(p.sc>=60){G.combo++;G.max=Math.max(G.max,G.combo)}else G.combo=0;
+  cheer(p.sc>=90?'สุดยอด!':p.sc>=75?'เยี่ยมมาก!':p.sc>=60?'ดีมาก!':p.sc>=35?'ใกล้แล้ว!':'วรรคหน้าเอาใหม่!');
+  $('combo').textContent=G.combo>1?'ต่อเนื่อง '+G.combo+' วรรค':'';$('pts').textContent=total();
+}
+let lastP=0;
+function tick(now){
+  if(!G)return;requestAnimationFrame(tick);
+  const t=v.currentTime,M=G.mel,i=M.lines.findIndex(l=>t>=l[0]-.1&&t<l[1]+.25);
+  if(!v.paused&&now-lastP>45){lastP=now;
+    if(i!==G.last){if(G.last>=0&&t>G.t&&t-G.t<1.5)judge(G.last);if(i>=0)G.ph[i]={hit:0,all:0,done:false,sc:0};G.last=i}
+    G.t=t;
+    const f=pitch(G.an,ac.sampleRate);let d=null,ref=null;
+    /* เผื่อเสียงเข้าช้า: เทียบกับโน้ตย้อนหลังไม่เกิน 0.35 วินาที */
+    for(let k=0;k<=3;k++){const n=M.notes[Math.round((t-k*.1)/M.step)];if(n==null)continue;if(ref==null)ref=n;if(f!=null){const q=near(f,n);if(d==null||Math.abs(q)<Math.abs(d)){d=q;ref=n}}}
+    if(i>=0&&ref!=null){const p=G.ph[i];p.all++;if(d!=null)p.hit+=Math.abs(d)<=1?1:Math.abs(d)<=2?.5:0}
+    G.trail.push([t,f==null?null:ref==null?60+((f%12)+12)%12:ref+d,d!=null&&Math.abs(d)<=1]);if(G.trail.length>80)G.trail.shift();
+  }
+  const r=devicePixelRatio||1,w=lane.clientWidth,h=lane.clientHeight;if(lane.width!==Math.round(w*r)){lane.width=Math.round(w*r);lane.height=Math.round(h*r)}
+  lg.setTransform(r,0,0,r,0,0);lg.clearRect(0,0,w,h);
+  const X=q=>w*.3+(q-t)*w*.16,Y=n=>h-14-(n-57)/17*(h-28);
+  lg.fillStyle='#ffffff55';lg.fillRect(w*.3,0,2,h);
+  for(let k=Math.max(0,Math.floor((t-2)/M.step));k<(t+4.5)/M.step;k++){const n=M.notes[k];if(n==null)continue;const q=k*M.step;lg.fillStyle=q<t?'#4f7f8a':'#8fd6e6';lg.fillRect(X(q),Y(Math.round(n))-5,w*.016+1,10)}
+  for(const [q,n,ok] of G.trail){if(n==null||q<t-2||q>t)continue;lg.fillStyle=ok?'#ffe14d':'#ff8db6';lg.beginPath();lg.arc(X(q),Y(Math.max(56,Math.min(75,n))),q>t-.08?9:4.5,0,7);lg.fill()}
+}
+async function finish(quiet){
+  if(!G)return;const g=G;if(g.last>=0&&g.ph[g.last].all>15)judge(g.last);
+  const score=total();v.pause();G=null;rate();document.body.classList.remove('on');v.controls=true;
+  const stopped=g.rec&&g.rec.state!=='inactive'?new Promise(r=>{g.rec.onstop=r;g.rec.stop()}):null;if(stopped)await stopped;
+  g.mic.getTracks().forEach(t=>t.stop());try{g.m.disconnect();src.disconnect(g.band);g.lag.disconnect()}catch{}
+  $('game').hidden=true;$('sing').hidden=false;
+  const done=g.ph.filter(p=>p.done);if(quiet)return;
+  if(!done.length){warn('ยังไม่ได้ร้องสักวรรค ลองใหม่แล้วร้องให้จบอย่างน้อยหนึ่งวรรค');return}
+  const key='stage-'+s.id,top=store(key)||0;if(score>top)store(key,score);
+  $('res').hidden=false;$('word').textContent=score>=90?'ซูเปอร์สตาร์!':score>=75?'นักร้องตัวจริง!':score>=60?'เก่งมาก!':score>=40?'ไปได้สวย ซ้อมอีกนิด!':'เริ่มต้นได้ดี ลองอีกครั้งนะ!';
+  $('best').textContent=(score>top?'ทำลายสถิติตัวเอง! ':'สถิติของฉัน '+top+' คะแนน ')+'ร้องไป '+done.length+' วรรค ต่อเนื่องสูงสุด '+g.max+' วรรค';
+  const by={};g.ph.forEach((p,i)=>{if(p.done)(by[g.mel.lines[i][2]]??=[]).push(p.sc)});
+  $('bars').replaceChildren(...Object.entries(by).map(([n,a])=>{const q=Math.round(a.reduce((x,y)=>x+y,0)/a.length),d=document.createElement('div');d.className='bar';const l=document.createElement('div');l.textContent=n;const b=document.createElement('span'),f=document.createElement('i');f.style.width=q+'%';b.append(f);const e=document.createElement('div');e.textContent=q;d.append(l,b,e);return d}));
+  last={at:Date.now(),score,max:g.max,n:done.length};$('join').hidden=false;$('place').textContent='';$('who').value=store('stage-name')||'';
+  show(score);$('res').scrollIntoView({block:'start',behavior:'smooth'});
+  $('mine').hidden=true;
+  if(g.parts.length){const blob=new Blob(g.parts,{type:g.rec.mimeType||'audio/webm'});$('mine').src=URL.createObjectURL(blob);$('mine').hidden=false;await put({at:last.at,song:s.name,score,blob});list()}
+}
+function show(score){
+  const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,t0=performance.now(),n=score>=90?5:score>=75?4:score>=60?3:score>=40?2:1;
+  const star=k=>{$('stars').replaceChildren(...Array.from({length:5},(_,i)=>{const e=document.createElement(i<k?'b':'i');e.textContent='★';return e}))};
+  const c=$('fx'),g=c.getContext('2d');c.width=c.clientWidth;c.height=c.clientHeight;const P=Array.from({length:score>=60&&!calm?110:0},()=>[Math.random()*c.width,-Math.random()*c.height,2+Math.random()*3,['#ffe14d','#ff8db6','#8fd6e6','#fff'][Math.random()*4|0],Math.random()*6]);
+  const f=()=>{const q=calm?1:Math.min(1,(performance.now()-t0)/1600);$('big').textContent=Math.round(score*q);star(Math.ceil(n*q));
+    g.clearRect(0,0,c.width,c.height);for(const p of P){p[1]+=p[2];p[4]+=.1;g.fillStyle=p[3];g.fillRect(p[0]+Math.sin(p[4])*8,p[1],8,6)}
+    if(q<1||P.some(p=>p[1]<c.height))requestAnimationFrame(f)};f();
+}
+/* เสียงที่อัดเก็บในเครื่องของเด็กเท่านั้น */
+let mem=[];const db=new Promise(r=>{try{const q=indexedDB.open('stage',1);q.onupgradeneeded=()=>q.result.createObjectStore('takes',{keyPath:'at'});q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch{r(null)}});
+const tx=async(m,f)=>{const d=await db;if(!d)return null;return new Promise(r=>{try{const q=f(d.transaction('takes',m).objectStore('takes'));q.onsuccess=()=>r(q.result??true);q.onerror=()=>r(null)}catch{r(null)}})};
+const all=async()=>[...(await tx('readonly',o=>o.getAll())||[]),...mem].sort((a,b)=>b.at-a.at);
+async function put(x){if(!await tx('readwrite',o=>o.put(x)))mem.push(x);for(const o of (await all()).slice(10))await del(o.at)}
+const del=async at=>{mem=mem.filter(x=>x.at!==at);await tx('readwrite',o=>o.delete(at))};
+/* กระดานอันดับ: คะแนนดีที่สุดของแต่ละชื่อ เก็บทุกครั้งที่ร้อง */
+let last=null,fresh='',openN='';
+const bkey=()=>'board-'+s.id,plays=()=>{const a=store(bkey());return Array.isArray(a)?a:[]};
+const CROWN='<svg viewBox="0 0 58 50" aria-hidden="true"><path d="M5 14 17 27 29 5 41 27 53 14 48 41H10Z" fill="#f2a900" stroke="#7a4a00" stroke-width="2.5" stroke-linejoin="round"/><path d="M10 41h38v6H10z" fill="#ffcf33" stroke="#7a4a00" stroke-width="2.5" stroke-linejoin="round"/><circle cx="5" cy="12" r="4" fill="#fff3b0" stroke="#7a4a00" stroke-width="2"/><circle cx="29" cy="5" r="4" fill="#fff3b0" stroke="#7a4a00" stroke-width="2"/><circle cx="53" cy="12" r="4" fill="#fff3b0" stroke="#7a4a00" stroke-width="2"/><circle cx="29" cy="32" r="4.5" fill="#d81b60"/><circle cx="18" cy="34" r="3" fill="#0b6fc2"/><circle cx="40" cy="34" r="3" fill="#0b6fc2"/></svg>';
+const tone=(a,b,c,d)=>CROWN.replaceAll('#f2a900',a).replaceAll('#ffcf33',b).replaceAll('#fff3b0',c).replaceAll('#7a4a00',d);
+function ranks(){
+  const m=new Map();for(const x of plays()){const o=m.get(x.n)||{n:x.n,a:[]};o.a.push(x);m.set(x.n,o)}
+  const a=[...m.values()].map(o=>{o.a.sort((x,y)=>x.at-y.at);o.top=Math.max(...o.a.map(x=>x.s));o.when=o.a.find(x=>x.s===o.top).at;return o}).sort((x,y)=>y.top-x.top||x.when-y.when);
+  a.forEach((o,i)=>{o.p=i&&a[i-1].top===o.top?a[i-1].p:i+1});return a;
+}
+const day=t=>new Date(t).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' น.';
+function board(){
+  const a=ranks();$('nob').hidden=a.length>0;$('tip').hidden=!a.length;
+  $('names').replaceChildren(...a.map(o=>{const e=document.createElement('option');e.value=o.n;return e}));
+  $('board').replaceChildren(...a.map(o=>{
+    const li=document.createElement('li');li.className=(o.p<4?'p'+o.p:'')+(o.n===fresh?' new':'');
+    const b=document.createElement('button');b.className='r';b.ariaExpanded=o.n===openN;const no=document.createElement('span'),nm=document.createElement('span'),sc=document.createElement('span');no.className='no';nm.className='nm';sc.className='sc';
+    if(o.p===1)no.innerHTML=CROWN;else if(o.p===2)no.innerHTML=tone('#aebcc4','#dfe7eb','#ffffff','#44525a');else if(o.p===3)no.innerHTML=tone('#b06a30','#e09a5c','#ffd9b5','#57300f');else no.textContent=o.p;
+    b.ariaLabel='อันดับ '+o.p+' '+o.n+' '+o.top+' คะแนน';nm.textContent=o.n;sc.textContent=o.top;b.append(no,nm,sc);b.onclick=()=>{openN=openN===o.n?'':o.n;board()};li.append(b);
+    if(o.n===openN){const h=document.createElement('div');h.className='h';const up=o.a.at(-1).s-o.a[0].s,t=document.createElement('p');t.textContent='ร้องไปแล้ว '+o.a.length+' ครั้ง'+(o.a.length>1&&up>0?' ครั้งล่าสุดดีกว่าครั้งแรก '+up+' คะแนน':'');h.append(t);
+      for(const x of o.a.slice(-8).reverse()){const q=document.createElement('p');q.textContent=x.s+' คะแนน · '+day(x.at)+(x.s===o.top?' · ดีที่สุด':'');h.append(q)}
+      const k=B('ลบชื่อนี้ออก',()=>{if(k.dataset.y){store(bkey(),plays().filter(x=>x.n!==o.n));openN='';board()}else{k.dataset.y=1;k.textContent='กดอีกครั้งเพื่อลบ'}});h.append(k);li.append(h)}
+    return li}));
+}
+$('join').onsubmit=async e=>{e.preventDefault();const n=$('who').value.replace(/\s+/g,' ').trim();if(!n){$('place').textContent='พิมพ์ชื่อก่อนนะ';$('who').focus();return}if(!last)return;
+  const x=last;last=null;$('who').blur();store('stage-name',n);const was=ranks().find(o=>o.n===n);store(bkey(),[...plays(),{n,s:x.score,at:x.at,c:x.max,l:x.n}].slice(-500));
+  fresh=n;openN='';board();const a=ranks(),o=a.find(q=>q.n===n);$('join').hidden=true;
+  $('place').textContent=!o?'เครื่องนี้ไม่ยอมให้บันทึก ลองปิดโหมดไม่ระบุตัวตน':was&&x.score<=was.top?'ครั้งนี้ '+x.score+' คะแนน สถิติเดิมของ '+n+' คือ '+was.top+' ตอนนี้อยู่อันดับ '+o.p:o.p===1?'👑 '+n+' ขึ้นอันดับ 1!':n+' ได้อันดับ '+o.p+' จาก '+a.length+' คน';
+  const k=await all(),q=k.find(y=>y.at===x.at);if(q){q.name=n;await put(q);list()}};
+let urls=[];
+async function list(){
+  const a=await all();urls.forEach(URL.revokeObjectURL);urls=[];$('none').hidden=a.length>0;
+  $('takes').replaceChildren(...a.map(x=>{const d=document.createElement('div');d.className='take';const p=document.createElement('p');p.textContent=(x.name?x.name+' · ':'')+x.score+' คะแนน · '+new Date(x.at).toLocaleString('th-TH',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})+' น.';
+    const u=URL.createObjectURL(x.blob);urls.push(u);const au=document.createElement('audio');au.controls=true;au.preload='metadata';au.src=u;
+    const w=document.createElement('div');w.className='row';const k=B('ลบเสียงนี้',async()=>{if(k.dataset.y){await del(x.at);list()}else{k.dataset.y=1;k.textContent='กดอีกครั้งเพื่อลบ'}});w.append(k);d.append(p,au,w);return d}));
+}
+$('sing').onclick=()=>{warn('');$('ask').hidden=!$('ask').hidden};$('hp').onclick=()=>stage(true);$('nohp').onclick=()=>stage(false);
+$('stop').onclick=()=>finish();$('again').onclick=()=>{$('res').hidden=true;$('ask').hidden=false;$('ask').scrollIntoView({block:'center'})};$('close').onclick=()=>{$('res').hidden=true;$('mine').pause()};
+song(SONGS[0]);list();board();
+}
+</script></body></html>
