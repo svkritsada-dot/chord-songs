@@ -28,7 +28,8 @@ progress{width:min(300px,60vw);height:14px;accent-color:#ff8db6}[hidden]{display
 #res{text-align:center;position:relative;overflow:hidden}#big{font-size:96px;line-height:1.05;color:#ffe14d}#stars{font-size:46px;line-height:1.1;letter-spacing:6px;color:#ffe14d}#stars i{font-style:normal;color:#2d6270}
 .bar{display:grid;grid-template-columns:6.5em 1fr 3em;gap:10px;align-items:center;text-align:left;font-size:16px;margin:6px 0}.bar span{height:14px;border-radius:7px;background:#062a33;overflow:hidden}.bar span i{display:block;height:100%;background:#ff8db6}
 audio{width:100%;margin:8px 0}#takes{display:grid;gap:10px}.take{background:#0d3f4b;border-radius:12px;padding:12px}.take .row{margin:0}
-body.on #vers,body.on #songs,body.on #game~*{display:none}
+#keys{display:grid;grid-template-columns:auto 60px minmax(0,1fr) 60px;gap:10px;align-items:center;margin:14px 0}#keys label{font-size:20px}#keys button{font-size:30px;padding:0}#key{font:500 22px Mitr,sans-serif;min-height:52px;width:100%;color:#062a33;background:#fff;border:0;border-radius:12px;padding:0 10px;text-align:center;text-align-last:center}#kn{grid-column:1/-1;font-size:16px}#kn:empty{display:none}
+body.on #keys,body.on #vers,body.on #songs,body.on #game~*{display:none}
 #out{background:#fff;color:#062a33;border-radius:12px;padding:16px;margin-bottom:16px}#go{display:flex;align-items:center;justify-content:center;min-height:72px;margin:12px 0 8px;border-radius:12px;background:#c92a67;color:#fff;font-size:24px;text-decoration:none}#copy{width:100%}#how{font-size:16px;margin-top:8px}body.on #out{display:none}
 #join{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}#who{flex:1 1 180px;max-width:320px;min-height:52px;padding:0 14px;font:400 20px Mitr,sans-serif;color:#062a33;background:#fff;border:0;border-radius:12px}#join button{background:#ffe14d;color:#062a33}
 #place{font-size:22px;color:#ffe14d}
@@ -47,6 +48,7 @@ body.on #vers,body.on #songs,body.on #game~*{display:none}
 <div id="songs"></div>
 <h2 id="name"></h2><p id="artist"></p>
 <div class="two" id="vers"></div>
+<div id="keys"><label for="key">คีย์เพลง</label><button id="kd" aria-label="ลดคีย์ครึ่งเสียง">−</button><select id="key"></select><button id="ku" aria-label="เพิ่มคีย์ครึ่งเสียง">+</button><p id="kn" role="status"></p></div>
 <button id="sing">ขึ้นเวที ร้องเก็บคะแนน</button>
 <div id="ask" hidden><h2>ใส่หูฟังหรือยัง</h2><p>ใส่หูฟังแล้วคะแนนจะแม่นกว่า และเสียงที่อัดจะเพราะกว่า ถ้าเว็บถามเรื่องไมโครโฟน ให้กดอนุญาต ถ้าหน้าเว็บโหลดใหม่ ให้กดขึ้นเวทีอีกครั้ง</p><div class="two"><button id="hp">ใส่หูฟังแล้ว</button><button id="nohp">ไม่มีหูฟัง</button></div></div>
 <p id="warn" role="status" hidden></p>
@@ -61,10 +63,10 @@ body.on #vers,body.on #songs,body.on #game~*{display:none}
 <script>
 {
 /* เพิ่มเพลงใหม่: ใส่ไฟล์ mp4 และรูป แล้วเพิ่มหนึ่งรายการในนี้ */
-const SONGS=[{id:'stay',name:'Mayonaka no Door / Stay With Me',artist:'Miki Matsubara',img:'stay.jpg',mel:'stay-melody.json',
+const SONGS=[{id:'stay',name:'Mayonaka no Door / Stay With Me',artist:'Miki Matsubara',key:'F',img:'stay.jpg',mel:'stay-melody.json',
   vers:[['ฟังและร้องตาม','มีเสียงนักร้อง','stay-vocal.mp4'],['ร้องเอง','มีแต่ดนตรี','stay-solo.mp4']],
   parts:[['เริ่มเพลง',0],['ท่อนที่ 1',22],['ก่อนฮุก 1',40],['ฮุก 1',60.3],['ท่อนที่ 2',105.5],['ก่อนฮุก 2',123.3],['ฮุก 2',143.5],['ดนตรี',180],['ฮุกท้าย',201]]},
- {id:'byul',name:'Byul (별 / ดาว)',artist:'Kim Ah Joong จากหนัง 200 Pounds Beauty',img:'byul.jpg',mel:'byul-melody.json',
+ {id:'byul',name:'Byul (별 / ดาว)',artist:'Kim Ah Joong จากหนัง 200 Pounds Beauty',key:'C',up:1,img:'byul.jpg',mel:'byul-melody.json',
   vers:[['ฟังและร้องตาม','มีเสียงนักร้อง','byul-vocal.mp4'],['ร้องเอง','มีแต่ดนตรี','byul-solo.mp4']],
   parts:[['เริ่มเพลง',0],['ท่อนที่ 1',17],['ก่อนฮุก 1',63.5],['ฮุก 1',84],['ดนตรี',132],['ท่อนที่ 2',145],['ก่อนฮุก 2',168.2],['ฮุก 2',188.8],['ฮุกท้าย',232.3]]}];
 const $=i=>document.getElementById(i),v=$('v'),got={};let s=SONGS[0],cur=-1,part=0,loop=false,run=0;
@@ -77,16 +79,18 @@ function song(x){
   $('parts').replaceChildren(...x.parts.map(([t],i)=>B(t,()=>go(i))));press($('parts'),0);part=0;
   press($('songs'),SONGS.indexOf(x));
   /* แต่ละเพลงมีกระดานอันดับของตัวเอง */
+  kv=Math.max(-6,Math.min(6,Math.round(+store('key-'+x.id)||0)));keyUI();if(src)route();
   last=null;fresh='';openN='';$('res').hidden=true;$('mine').pause();warn('');board();
 }
 async function file(f){
   if(got[f])return got[f];
-  const r=await fetch(f);if(!r.ok)throw Error(r.status);
+  const r=await fetch(f+'?v=2');if(!r.ok)throw Error(r.status);
   const n=+r.headers.get('content-length')||12e6,rd=r.body.getReader(),a=[];let k=0;
   for(;;){const {done,value}=await rd.read();if(done)break;a.push(value);k+=value.length;const p=Math.min(.99,k/n);$('pb').value=p;$('lt').textContent='กำลังเปิดเพลง '+Math.round(p*100)+'%'}
   return got[f]=URL.createObjectURL(new Blob(a,{type:'video/mp4'}));
 }
 async function pick(i){
+  if(kv)route();
   if(G&&i!==1)finish(true);
   if(i===cur&&v.src){v.play().catch(()=>{});return}
   const me=++run,t=v.currentTime||0;v.pause();cur=i;press($('vers'),i);$('load').hidden=false;$('pb').hidden=false;$('pb').value=0;$('lt').textContent='กำลังเปิดเพลง';
@@ -108,7 +112,32 @@ $('loop').onclick=e=>{loop=flip(e.currentTarget)};$('slow').onclick=e=>{flip(e.c
 $('songs').replaceChildren(...SONGS.map(x=>{const b=B('',()=>{if(x!==s)song(x)});b.className='song';const m=document.createElement('img');m.src=x.img;m.alt='';const t=document.createElement('span');t.textContent=x.name;b.append(m,t);return b}));
 $('songs').hidden=SONGS.length<2;
 /* ---------- เวทีเก็บคะแนน ---------- */
-let G=null,ac=null,src=null;
+let G=null,ac=null,src=null,bus=null,sh=null,shP=null,lat=0;
+/* คีย์: เลื่อนเสียงเพลงขึ้นลงทีละครึ่งเสียงโดยความเร็วไม่เปลี่ยน key=คีย์เดิม up=ช่วงท้ายเพลงขึ้นคีย์กี่ครึ่งเสียง */
+const KEYS=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'],kname=n=>KEYS[((KEYS.indexOf(s.key)+n)%12+12)%12],sign=n=>n>0?'+'+n:'−'+-n;
+let kv=0;
+function audio(){ac??=new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().catch(()=>{});
+  if(!src){src=ac.createMediaElementSource(v);bus=ac.createGain();bus.connect(ac.destination);src.connect(bus)}}
+function keyUI(){
+  $('key').replaceChildren(...Array.from({length:13},(_,i)=>{const n=i-6,o=document.createElement('option');o.value=n;o.textContent=n?kname(n)+' ('+sign(n)+')':kname(0)+' (คีย์เดิม)';return o}));
+  $('key').value=kv;$('kd').disabled=kv<=-6;$('ku').disabled=kv>=6;
+  $('kn').textContent=s.up?'ท่อนฮุกท้ายของเพลงนี้ขึ้นคีย์เป็น '+kname(kv+s.up):'';
+}
+async function route(){
+  if(!kv&&!src)return;audio();
+  if(kv&&!sh){
+    shP??=(async()=>{if(!window.SignalsmithStretch)await new Promise((y,n)=>{const e=document.createElement('script');e.src='signalsmith-stretch.js';e.onload=y;e.onerror=n;document.head.append(e)});
+      const x=await SignalsmithStretch(ac,{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2],channelCount:2,channelCountMode:'explicit'});
+      await x.configure({blockMs:100,intervalMs:25});lat=await x.latency();x.connect(bus);return x})();
+    try{sh=await shP}catch(e){shP=null;console.error(e);kv=0;keyUI();$('kn').textContent='เปลี่ยนคีย์ในเครื่องนี้ไม่ได้ ลองเปิดใน Chrome หรือ Safari รุ่นใหม่';return}
+  }
+  if(sh)await sh.schedule({active:true,semitones:kv});
+  try{src.disconnect(bus)}catch{}try{if(sh)src.disconnect(sh)}catch{}
+  src.connect(kv?sh:bus);
+}
+function setKey(n){if(G)return;kv=Math.max(-6,Math.min(6,n));store('key-'+s.id,kv);keyUI();route()}
+$('key').onchange=e=>setKey(+e.target.value);$('kd').onclick=()=>setKey(kv-1);$('ku').onclick=()=>setKey(kv+1);
+v.addEventListener('play',()=>{if(src&&ac.state!=='running')ac.resume().catch(()=>{})});
 /* เปิดจากแอปไลน์: ชวนย้ายไปเบราว์เซอร์ตั้งแต่แรก */
 const inLine=/\bLine\//i.test(navigator.userAgent),LINK=$('go').href;
 $('out').hidden=!inLine;
@@ -131,15 +160,15 @@ async function stage(head){
   if(inLine&&!navigator.mediaDevices?.getUserMedia){$('out').scrollIntoView({block:'start',behavior:'smooth'});return}
   if(!navigator.mediaDevices?.getUserMedia){warn('แอปนี้ใช้ไมโครโฟนไม่ได้ ให้เปิดลิงก์นี้ใน Chrome หรือ Safari');return}
   let mic;
-  try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume();
+  try{audio();
     mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:!head,noiseSuppression:false,autoGainControl:false}})}
   catch(e){if(inLine){$('out').hidden=false;$('out').scrollIntoView({block:'start',behavior:'smooth'});return}$('out').hidden=e?.name==='NotFoundError';warn(e?.name==='NotFoundError'?'ไม่พบไมโครโฟนในเครื่องนี้':'ยังใช้ไมโครโฟนไม่ได้ กดอนุญาตไมโครโฟนแล้วลองอีกครั้ง ถ้าเปิดจากแอป LINE ให้เปิดลิงก์ใน Chrome หรือ Safari แทน');return}
   try{
-    const mel=s.data??=await (await fetch(s.mel)).json();
+    const mel=s.data??=await (await fetch(s.mel+'?v=2')).json();
     await ac.resume();
-    if(!src){src=ac.createMediaElementSource(v);src.connect(ac.destination)}
+    await route();
     const m=ac.createMediaStreamSource(mic),an=ac.createAnalyser();an.fftSize=2048;m.connect(an);
-    const out=ac.createMediaStreamDestination(),band=ac.createGain(),lag=ac.createDelay(1);lag.delayTime.value=.12;band.gain.value=head?.55:0;m.connect(out);src.connect(band).connect(lag).connect(out);
+    const out=ac.createMediaStreamDestination(),band=ac.createGain(),lag=ac.createDelay(1);lag.delayTime.value=.12;band.gain.value=head?.55:0;m.connect(out);bus.connect(band).connect(lag).connect(out);
     let rec=null;const parts=[];if(window.MediaRecorder){const ty=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(t=>MediaRecorder.isTypeSupported(t));rec=new MediaRecorder(out.stream,ty?{mimeType:ty,audioBitsPerSecond:96000}:{});rec.ondataavailable=e=>e.data.size&&parts.push(e.data)}
     G={mel,mic,m,an,band,lag,rec,parts,gate:head?.008:.015,ph:mel.lines.map(()=>({hit:0,all:0,done:false,sc:0})),trail:[],combo:0,max:0,last:-1,t:0};
   }catch(e){mic.getTracks().forEach(t=>t.stop());warn('เปิดเวทีไม่ได้ ลองกดอีกครั้ง');console.error(e);return}
@@ -170,11 +199,11 @@ function judge(i){
 let lastP=0;
 function tick(now){
   if(!G)return;requestAnimationFrame(tick);
-  const t=v.currentTime,M=G.mel,i=M.lines.findIndex(l=>t>=l[0]-.1&&t<l[1]+.25);
+  const t=Math.max(0,v.currentTime-(kv?lat:0)),M=G.mel,i=M.lines.findIndex(l=>t>=l[0]-.1&&t<l[1]+.25);
   if(!v.paused&&now-lastP>45){lastP=now;
     if(i!==G.last){if(G.last>=0&&t>G.t&&t-G.t<1.5)judge(G.last);if(i>=0)G.ph[i]={hit:0,all:0,done:false,sc:0};G.last=i}
     G.t=t;
-    const f=pitch(G.an,ac.sampleRate);let d=null,ref=null;
+    let f=pitch(G.an,ac.sampleRate);if(f!=null)f-=kv;let d=null,ref=null;
     /* เผื่อเสียงเข้าช้า: เทียบกับโน้ตย้อนหลังไม่เกิน 0.35 วินาที */
     for(let k=0;k<=3;k++){const n=M.notes[Math.round((t-k*.1)/M.step)];if(n==null)continue;if(ref==null)ref=n;if(f!=null){const q=near(f,n);if(d==null||Math.abs(q)<Math.abs(d)){d=q;ref=n}}}
     if(i>=0&&ref!=null){const p=G.ph[i];p.all++;if(d!=null)p.hit+=Math.abs(d)<=1?1:Math.abs(d)<=2?.5:0}
@@ -191,7 +220,7 @@ async function finish(quiet){
   if(!G)return;const g=G;if(g.last>=0&&g.ph[g.last].all>15)judge(g.last);
   const score=total();v.pause();G=null;rate();document.body.classList.remove('on');v.controls=true;
   const stopped=g.rec&&g.rec.state!=='inactive'?new Promise(r=>{g.rec.onstop=r;g.rec.stop()}):null;if(stopped)await stopped;
-  g.mic.getTracks().forEach(t=>t.stop());try{g.m.disconnect();src.disconnect(g.band);g.lag.disconnect()}catch{}
+  g.mic.getTracks().forEach(t=>t.stop());try{g.m.disconnect();bus.disconnect(g.band);g.lag.disconnect()}catch{}
   $('game').hidden=true;$('sing').hidden=false;
   const done=g.ph.filter(p=>p.done);if(quiet)return;
   if(!done.length){warn('ยังไม่ได้ร้องสักวรรค ลองใหม่แล้วร้องให้จบอย่างน้อยหนึ่งวรรค');return}
