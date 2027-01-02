@@ -13,7 +13,7 @@ h1{font:500 32px/1.15 Mitr,sans-serif;margin:0 0 14px}h2{font:500 24px/1.25 Mitr
 button{font:500 18px/1.3 Mitr,sans-serif;color:#fff;background:#124f5d;border:0;border-radius:12px;min-height:52px;padding:10px 16px;cursor:pointer}
 button[aria-pressed=true]{background:#ffd9a0;color:#062a33}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
-.song{display:flex;gap:14px;align-items:center;text-align:left;padding:10px}.song img{width:120px;border-radius:8px}
+.song{display:flex;gap:14px;align-items:center;text-align:left;padding:10px}.song img{width:108px;flex:none;border-radius:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .two button{min-height:84px;font-size:22px;background:#c92a67}.two button[aria-pressed=true]{background:#ffd9a0}.two small{display:block;font:400 15px/1.35 Mitr,sans-serif}
 #box{position:relative;background:#031a21;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
@@ -55,7 +55,7 @@ body.on #vers,body.on #songs,body.on #game~*{display:none}
 <div id="game" hidden><div id="hud"><span>คะแนน <b id="pts">0</b></span><span id="cheer"></span><span id="combo"></span></div><canvas id="lane"></canvas><button id="stop">จบและดูคะแนน</button></div>
 <h2 style="margin-top:18px">ฝึกทีละท่อน</h2><div class="row" id="parts"></div>
 <div class="row"><button id="back">ย้อน 5 วินาที</button><button id="loop" aria-pressed="false">ร้องท่อนนี้ซ้ำ</button><button id="slow" aria-pressed="false">เล่นช้าลง</button></div>
-<h2>อันดับนักร้อง</h2><p id="nob">ยังไม่มีใครขึ้นกระดาน ร้องเก็บคะแนนแล้วใส่ชื่อเป็นคนแรกเลย</p><ol id="board"></ol><p id="tip" hidden>กดที่ชื่อเพื่อดูประวัติคะแนน อันดับนี้นับเฉพาะคนที่ร้องในเครื่องนี้</p>
+<h2>อันดับนักร้อง <span id="bs"></span></h2><p id="nob">ยังไม่มีใครขึ้นกระดาน ร้องเก็บคะแนนแล้วใส่ชื่อเป็นคนแรกเลย</p><ol id="board"></ol><p id="tip" hidden>กดที่ชื่อเพื่อดูประวัติคะแนน อันดับนี้นับเฉพาะคนที่ร้องในเครื่องนี้</p>
 <h2 style="margin-top:24px">เสียงของฉัน</h2><p id="none">ยังไม่มีเสียงที่อัดไว้ ร้องเก็บคะแนนแล้วเสียงจะมาอยู่ตรงนี้ เก็บในเครื่องนี้เท่านั้น ไม่ส่งไปที่อื่น</p><div id="takes"></div>
 </main>
 <script>
@@ -63,16 +63,21 @@ body.on #vers,body.on #songs,body.on #game~*{display:none}
 /* เพิ่มเพลงใหม่: ใส่ไฟล์ mp4 และรูป แล้วเพิ่มหนึ่งรายการในนี้ */
 const SONGS=[{id:'stay',name:'Mayonaka no Door / Stay With Me',artist:'Miki Matsubara',img:'stay.jpg',mel:'stay-melody.json',
   vers:[['ฟังและร้องตาม','มีเสียงนักร้อง','stay-vocal.mp4'],['ร้องเอง','มีแต่ดนตรี','stay-solo.mp4']],
-  parts:[['เริ่มเพลง',0],['ท่อนที่ 1',22],['ก่อนฮุก 1',40],['ฮุก 1',60.3],['ท่อนที่ 2',105.5],['ก่อนฮุก 2',123.3],['ฮุก 2',143.5],['ดนตรี',180],['ฮุกท้าย',201]]}];
+  parts:[['เริ่มเพลง',0],['ท่อนที่ 1',22],['ก่อนฮุก 1',40],['ฮุก 1',60.3],['ท่อนที่ 2',105.5],['ก่อนฮุก 2',123.3],['ฮุก 2',143.5],['ดนตรี',180],['ฮุกท้าย',201]]},
+ {id:'byul',name:'Byul (별 / ดาว)',artist:'Kim Ah Joong จากหนัง 200 Pounds Beauty',img:'byul.jpg',mel:'byul-melody.json',
+  vers:[['ฟังและร้องตาม','มีเสียงนักร้อง','byul-vocal.mp4'],['ร้องเอง','มีแต่ดนตรี','byul-solo.mp4']],
+  parts:[['เริ่มเพลง',0],['ท่อนที่ 1',17],['ก่อนฮุก 1',63.5],['ฮุก 1',84],['ดนตรี',132],['ท่อนที่ 2',145],['ก่อนฮุก 2',168.2],['ฮุก 2',188.8],['ฮุกท้าย',232.3]]}];
 const $=i=>document.getElementById(i),v=$('v'),got={};let s=SONGS[0],cur=-1,part=0,loop=false,run=0;
 const B=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b};
 const press=(box,i)=>[...box.children].forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
 function song(x){
-  s=x;cur=-1;run++;v.pause();v.removeAttribute('src');v.load();$('name').textContent=x.name;$('artist').textContent=x.artist;
+  s=x;cur=-1;run++;v.pause();v.removeAttribute('src');v.load();$('name').textContent=x.name;$('artist').textContent=x.artist;$('bs').textContent='เพลง '+x.name.split(' (')[0];
   $('load').hidden=false;$('pb').hidden=true;$('lt').textContent='กดเลือกด้านบนเพื่อเริ่ม';
   $('vers').replaceChildren(...x.vers.map(([t,d],i)=>{const b=B(t,()=>pick(i));const m=document.createElement('small');m.textContent=d;b.append(m);return b}));press($('vers'),-1);
   $('parts').replaceChildren(...x.parts.map(([t],i)=>B(t,()=>go(i))));press($('parts'),0);part=0;
   press($('songs'),SONGS.indexOf(x));
+  /* แต่ละเพลงมีกระดานอันดับของตัวเอง */
+  last=null;fresh='';openN='';$('res').hidden=true;$('mine').pause();warn('');board();
 }
 async function file(f){
   if(got[f])return got[f];
