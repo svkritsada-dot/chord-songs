@@ -91,7 +91,7 @@ const SONGS=[{id:'stay',fx:'note',hw:'น้องปังญ่า',name:'Mayo
  {id:'yuki',fx:'snow',hw:'น้องชันย่า',name:'Yuki no Hana (雪の華 / ดอกไม้หิมะ)',artist:'Mika Nakashima',key:'B',up:0,img:'yuki.jpg',mel:'yuki-melody.json',
   vers:[['ฟังและร้องตาม','มีเสียงนักร้อง','yuki-vocal.mp4'],['ร้องเอง','มีแต่ดนตรี','yuki-solo.mp4']],
   parts:[['เริ่มเพลง',0],['ท่อนที่ 1',33],['ก่อนฮุก 1',61.5],['ฮุก 1',88.2],['ดนตรี',122],['ท่อนที่ 2',131.5],['ก่อนฮุก 2',160],['ฮุก 2',186.5],['ท่อนเชื่อม',220.5],['ฮุกท้าย',250]]},
- {id:'bruno',fx:'petal',name:'When I Was Your Man',artist:'Bruno Mars',key:'C',up:0,img:'bruno.jpg',mel:'bruno-melody.json',
+ {id:'bruno',ver:3,fx:'petal',name:'When I Was Your Man',artist:'Bruno Mars',key:'C',up:0,img:'bruno.jpg',mel:'bruno-melody.json',
   vers:[['ฟังและร้องตาม','มีเสียงนักร้อง','bruno-vocal.mp4'],['ร้องเอง','มีแต่ดนตรี','bruno-solo.mp4']],
   parts:[['เริ่มเพลง',0],['ท่อนที่ 1',11.5],['ก่อนฮุก 1',36.5],['ฮุก 1',49.5],['ท่อนที่ 2',80.5],['ก่อนฮุก 2',106],['ฮุก 2',118.5],['ท่อนเชื่อม',146],['ฮุกท้าย',171]]}];
 const $=i=>document.getElementById(i),v=$('v'),got={};let s=SONGS[0],cur=-1,part=0,loop=false,run=0;
@@ -109,7 +109,7 @@ function song(x){
 }
 async function file(f){
   if(got[f])return got[f];
-  const r=await fetch(f+'?v=2');if(!r.ok)throw Error(r.status);
+  const r=await fetch(f+'?v='+(s.ver||2));if(!r.ok)throw Error(r.status);
   const n=+r.headers.get('content-length')||12e6,rd=r.body.getReader(),a=[];let k=0;
   for(;;){const {done,value}=await rd.read();if(done)break;a.push(value);k+=value.length;const p=Math.min(.99,k/n);$('pb').value=p;$('lt').textContent='กำลังเปิดเพลง '+Math.round(p*100)+'%'}
   return got[f]=URL.createObjectURL(new Blob(a,{type:'video/mp4'}));
@@ -196,7 +196,7 @@ async function stage(head){
     mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:ec,noiseSuppression:false,autoGainControl:false}})}
   catch(e){session('playback');if(inLine){$('out').hidden=false;$('out').scrollIntoView({block:'start',behavior:'smooth'});return}$('out').hidden=e?.name==='NotFoundError';warn(e?.name==='NotFoundError'?'ไม่พบไมโครโฟนในเครื่องนี้':'ยังใช้ไมโครโฟนไม่ได้ กดอนุญาตไมโครโฟนแล้วลองอีกครั้ง ถ้าเปิดจากแอป LINE ให้เปิดลิงก์ใน Chrome หรือ Safari แทน');return}
   try{
-    const mel=s.data??=await (await fetch(s.mel+'?v=2')).json();
+    const mel=s.data??=await (await fetch(s.mel+'?v='+(s.ver||2))).json();
     await ac.resume();
     await route();
     const m=ac.createMediaStreamSource(mic),an=ac.createAnalyser();an.fftSize=2048;m.connect(an);
@@ -323,7 +323,7 @@ $('stop').onclick=()=>finish();$('again').onclick=()=>{$('res').hidden=true;$('a
 /* เนื้อเพลงตัวใหญ่สำหรับจอแนวตั้ง: ไฟล์ <id>-lyrics.json t=คำอ่าน m=ความหมาย c=ท่อน k=เวลาแต่ละพยางค์ a=ตำแหน่งพยางค์ในข้อความ */
 const tall=matchMedia('(orientation:portrait) and (max-width:700px)'),box1=$('big1');let LY=null,li=-2,sp=[],lw=0;
 async function words(x){LY=null;li=-2;document.body.classList.remove('lyr');
-  try{const d=x.ly??=await (await fetch(x.id+'-lyrics.json?v=1')).json();if(s!==x)return;LY=d;document.body.classList.add('lyr')}catch{x.ly=null}}
+  try{const d=x.ly??=await (await fetch(x.id+'-lyrics.json?v='+(x.ver||1))).json();if(s!==x)return;LY=d;document.body.classList.add('lyr')}catch{x.ly=null}}
 const hue=c=>c.startsWith('ก่อนฮุก')?'#cf9bff':c.startsWith('ฮุก')?'#ff7db4':'#55c3ff';
 function setLine(i){
   li=i;lw=$('ly').clientWidth+$('ly').clientHeight*1e4;const x=LY[i],n=LY[i+1];sp=[];$('mean').textContent=x?x.m:'';$('next').textContent=x?(n?'ต่อไป: '+n.t:'วรรคสุดท้าย'):'';
