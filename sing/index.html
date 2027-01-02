@@ -13,7 +13,7 @@ h1{font:500 32px/1.15 Mitr,sans-serif;margin:0 0 14px}h2{font:500 24px/1.25 Mitr
 button{font:500 18px/1.3 Mitr,sans-serif;color:#fff;background:#124f5d;border:0;border-radius:12px;min-height:52px;padding:10px 16px;cursor:pointer}
 button[aria-pressed=true]{background:#ffd9a0;color:#062a33}
 :focus-visible{outline:3px solid #fff;outline-offset:2px}
-.song small{display:block;font:400 16px/1.35 Mitr,sans-serif;color:#b9dbe3}#home{display:inline-flex;align-items:center;min-height:48px;padding:0 18px 0 12px;margin-bottom:14px;border-radius:12px;background:#124f5d;color:#fff;font-size:18px;text-decoration:none}.song{color:#fff;background:#124f5d;border-radius:12px;font:500 20px/1.3 Mitr,sans-serif;text-decoration:none;display:flex;gap:14px;align-items:center;text-align:left;padding:10px}.song img{width:108px;flex:none;border-radius:8px}
+#use{font-size:16px;line-height:1.55;color:#b9dbe3;border-top:1px solid #2d6270;padding-top:14px;margin-top:20px;max-width:640px}.song .hw{color:#ffe14d}.song small{display:block;font:400 16px/1.35 Mitr,sans-serif;color:#b9dbe3}#home{display:inline-flex;align-items:center;min-height:48px;padding:0 18px 0 12px;margin-bottom:14px;border-radius:12px;background:#124f5d;color:#fff;font-size:18px;text-decoration:none}.song{color:#fff;background:#124f5d;border-radius:12px;font:500 20px/1.3 Mitr,sans-serif;text-decoration:none;display:flex;gap:14px;align-items:center;text-align:left;padding:10px}.song img{width:108px;flex:none;border-radius:8px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
 .two button{min-height:84px;font-size:22px;background:#c92a67}.two button[aria-pressed=true]{background:#ffd9a0}.two small{display:block;font:400 15px/1.35 Mitr,sans-serif}
 #box{position:relative;background:#031a21;border-radius:12px;overflow:hidden;aspect-ratio:16/9}
@@ -30,7 +30,7 @@ progress{width:min(300px,60vw);height:14px;accent-color:#ff8db6}[hidden]{display
 audio{width:100%;margin:8px 0}#takes{display:grid;gap:10px}.take{background:#0d3f4b;border-radius:12px;padding:12px}.take .row{margin:0}
 #keys{display:grid;grid-template-columns:auto 60px minmax(0,1fr) 60px;gap:10px;align-items:center;margin:14px 0}#keys label{font-size:20px}#keys button{font-size:30px;padding:0}#key{font:500 22px Mitr,sans-serif;min-height:52px;width:100%;color:#062a33;background:#fff;border:0;border-radius:12px;padding:0 10px;text-align:center;text-align-last:center}#kn{grid-column:1/-1;font-size:16px}#kn:empty{display:none}
 #vol{display:none;grid-template-columns:auto 60px minmax(0,1fr) 60px;gap:10px;align-items:center;margin:8px 0;font-size:20px}body.on #vol{display:grid}#vol button{font-size:30px;padding:0}#mv{text-align:center;font-size:22px}body.on #keys{margin:8px 0}body.on #kn{display:none}
-body:not(.list) #songs,body:not(.list) #pickh,body.list #songs~*,body.on #home,body.on #vers,body.on #game~*{display:none}
+body:not(.list) #songs,body:not(.list) #pickh,body:not(.list) #hi,body:not(.list) #use,body.list #songs~*:not(#use),body.on #home,body.on #vers,body.on #game~*{display:none}
 #out{background:#fff;color:#062a33;border-radius:12px;padding:16px;margin-bottom:16px}#go{display:flex;align-items:center;justify-content:center;min-height:72px;margin:12px 0 8px;border-radius:12px;background:#c92a67;color:#fff;font-size:24px;text-decoration:none}#copy{width:100%}#how{font-size:16px;margin-top:8px}body.on #out{display:none}
 #join{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}#who{flex:1 1 180px;max-width:320px;min-height:52px;padding:0 14px;font:400 20px Mitr,sans-serif;color:#062a33;background:#fff;border:0;border-radius:12px}#join button{background:#ffe14d;color:#062a33}
 #place{font-size:22px;color:#ffe14d}
@@ -46,7 +46,7 @@ body:not(.list) #songs,body:not(.list) #pickh,body.list #songs~*,body.on #home,b
 </style></head><body><main>
 <h1>ห้องฝึกร้องเพลงครูพีท</h1>
 <div id="out" hidden><h2>เปิดในเบราว์เซอร์เพื่อใช้ไมโครโฟน</h2><p>ถ้าเปิดจากไลน์จะร้องเก็บคะแนนไม่ได้ กดปุ่มนี้เพื่อไปที่ Chrome หรือ Safari</p><a id="go" target="_blank" rel="noopener" href="https://svkritsada-dot.github.io/chord-songs/sing/?openExternalBrowser=1">ไปที่ Chrome / Safari</a><button id="copy">คัดลอกลิงก์</button><p id="how" role="status"></p></div>
-<h2 id="pickh">เลือกเพลงที่อยากร้อง</h2><nav id="songs" aria-label="รายชื่อเพลง"></nav>
+<h2 id="pickh">เลือกเพลงที่อยากร้อง</h2><p id="hi">นักเรียนคนอื่นก็ฝึกร้องเพลงของเพื่อนได้ตามใจชอบเลยครับ ครูพีทจะเพิ่มเพลงใหม่มาเรื่อยๆ</p><nav id="songs" aria-label="รายชื่อเพลง"></nav><p id="use">เว็บนี้จัดทำขึ้นเพื่อให้นักเรียนของครูพีทใช้ฝึกร้องเพลงเท่านั้น ไม่ใช้เพื่อการค้าหรือหารายได้ใดๆ ลิขสิทธิ์เพลงเป็นของศิลปินและเจ้าของผลงาน</p>
 <a id="home" href="#">‹ เลือกเพลงอื่น</a>
 <h2 id="name"></h2><p id="artist"></p>
 <div class="two" id="vers"></div>
@@ -65,13 +65,13 @@ body:not(.list) #songs,body:not(.list) #pickh,body.list #songs~*,body.on #home,b
 <script>
 {
 /* เพิ่มเพลงใหม่: ใส่ไฟล์ mp4 และรูป แล้วเพิ่มหนึ่งรายการในนี้ */
-const SONGS=[{id:'stay',name:'Mayonaka no Door / Stay With Me',artist:'Miki Matsubara',key:'F',img:'stay.jpg',mel:'stay-melody.json',
+const SONGS=[{id:'stay',hw:'น้องปังญ่า',name:'Mayonaka no Door / Stay With Me',artist:'Miki Matsubara',key:'F',img:'stay.jpg',mel:'stay-melody.json',
   vers:[['ฟังและร้องตาม','มีเสียงนักร้อง','stay-vocal.mp4'],['ร้องเอง','มีแต่ดนตรี','stay-solo.mp4']],
   parts:[['เริ่มเพลง',0],['ท่อนที่ 1',22],['ก่อนฮุก 1',40],['ฮุก 1',60.3],['ท่อนที่ 2',105.5],['ก่อนฮุก 2',123.3],['ฮุก 2',143.5],['ดนตรี',180],['ฮุกท้าย',201]]},
- {id:'byul',name:'Byul (별 / ดาว)',artist:'Kim Ah Joong จากหนัง 200 Pounds Beauty',key:'C',up:1,img:'byul.jpg',mel:'byul-melody.json',
+ {id:'byul',hw:'น้องชันย่า',name:'Byul (별 / ดาว)',artist:'Kim Ah Joong จากหนัง 200 Pounds Beauty',key:'C',up:1,img:'byul.jpg',mel:'byul-melody.json',
   vers:[['ฟังและร้องตาม','มีเสียงนักร้อง','byul-vocal.mp4'],['ร้องเอง','มีแต่ดนตรี','byul-solo.mp4']],
   parts:[['เริ่มเพลง',0],['ท่อนที่ 1',17],['ก่อนฮุก 1',63.5],['ฮุก 1',84],['ดนตรี',132],['ท่อนที่ 2',145],['ก่อนฮุก 2',168.2],['ฮุก 2',188.8],['ฮุกท้าย',232.3]]},
- {id:'yuki',name:'Yuki no Hana (雪の華 / ดอกไม้หิมะ)',artist:'Mika Nakashima',key:'B',up:0,img:'yuki.jpg',mel:'yuki-melody.json',
+ {id:'yuki',hw:'น้องชันย่า',name:'Yuki no Hana (雪の華 / ดอกไม้หิมะ)',artist:'Mika Nakashima',key:'B',up:0,img:'yuki.jpg',mel:'yuki-melody.json',
   vers:[['ฟังและร้องตาม','มีเสียงนักร้อง','yuki-vocal.mp4'],['ร้องเอง','มีแต่ดนตรี','yuki-solo.mp4']],
   parts:[['เริ่มเพลง',0],['ท่อนที่ 1',33],['ก่อนฮุก 1',61.5],['ฮุก 1',88.2],['ดนตรี',122],['ท่อนที่ 2',131.5],['ก่อนฮุก 2',160],['ฮุก 2',186.5],['ท่อนเชื่อม',220.5],['ฮุกท้าย',250]]}];
 const $=i=>document.getElementById(i),v=$('v'),got={};let s=SONGS[0],cur=-1,part=0,loop=false,run=0;
@@ -113,7 +113,7 @@ v.ontimeupdate=()=>{if(v.seeking)return;const t=v.currentTime;
 v.onended=()=>{if(loop){v.currentTime=s.parts[part][1];v.play().catch(()=>{})}};
 $('back').onclick=()=>{v.currentTime=Math.max(0,v.currentTime-5)};
 $('loop').onclick=e=>{loop=flip(e.currentTarget)};$('slow').onclick=e=>{flip(e.currentTarget);rate()};
-$('songs').replaceChildren(...SONGS.map(x=>{const b=document.createElement('a');b.href='#'+x.id;b.className='song';const m=document.createElement('img');m.src=x.img;m.alt='';const t=document.createElement('span'),a=document.createElement('small');t.textContent=x.name;a.textContent=x.artist;t.append(a);b.append(m,t);return b}));
+$('songs').replaceChildren(...SONGS.map(x=>{const b=document.createElement('a');b.href='#'+x.id;b.className='song';const m=document.createElement('img');m.src=x.img;m.alt='';const t=document.createElement('span'),a=document.createElement('small');t.textContent=x.name;a.textContent=x.artist;t.append(a);if(x.hw){const h=document.createElement('small');h.className='hw';h.textContent='การบ้านฝึกร้องของ'+x.hw;t.append(h)}b.append(m,t);return b}));
 /* ---------- เวทีเก็บคะแนน ---------- */
 let loud=null,over=null,mv=100;const iOS=/iP(hone|ad|od)/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
 const session=t=>{try{if(iOS&&navigator.audioSession)navigator.audioSession.type=t}catch{}};
