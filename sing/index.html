@@ -258,5 +258,10 @@ async function list(){
 $('sing').onclick=()=>{warn('');$('ask').hidden=!$('ask').hidden};$('hp').onclick=()=>stage(true);$('nohp').onclick=()=>stage(false);
 $('stop').onclick=()=>finish();$('again').onclick=()=>{$('res').hidden=true;$('ask').hidden=false;$('ask').scrollIntoView({block:'center'})};$('close').onclick=()=>{$('res').hidden=true;$('mine').pause()};
 song(SONGS[0]);list();board();
+/* มีเพลงใหม่หรือแก้หน้าเว็บ: ดึงหน้าล่าสุดเอง ไม่ต้องรอเครื่องลืมหน้าเก่า */
+(async()=>{try{
+  const mine=await (await fetch(location.href,{cache:'force-cache'})).text(),now=await (await fetch(location.href,{cache:'reload'})).text();
+  if(mine!==now&&now.includes('const SONGS=')&&!G&&v.paused&&sessionStorage.getItem('fresh')!==String(now.length)){sessionStorage.setItem('fresh',now.length);location.reload()}
+}catch{}})();
 }
 </script></body></html>
